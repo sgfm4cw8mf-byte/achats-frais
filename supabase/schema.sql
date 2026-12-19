@@ -34,6 +34,10 @@ create index if not exists depenses_date_idx on public.depenses (date desc);
 create index if not exists depenses_produit_idx on public.depenses (lower(produit));
 
 -- Sécurité : seuls les utilisateurs connectés (Jawad et la caisse) ont accès.
+revoke all on public.listes, public.depenses from anon;
+grant select, insert, update, delete on public.listes, public.depenses to authenticated;
+grant usage on all sequences in schema public to authenticated;
+
 alter table public.listes enable row level security;
 alter table public.depenses enable row level security;
 

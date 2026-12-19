@@ -1,6 +1,6 @@
 // Service worker minimal : rend l'application installable et garde l'interface en cache.
 // Les données (Supabase) passent toujours par le réseau.
-const CACHE = "achats-v1";
+const CACHE = "achats-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "vendor/supabase.js", "manifest.json", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
