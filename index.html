@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Achats et frais</title>
+  <meta name="theme-color" content="#0f766e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="demo-banner" class="demo-banner" hidden>Mode démo : les données restent dans ce navigateur uniquement.</div>
+
+  <!-- Écran de connexion -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="card login-card">
+      <h1>Achats et frais</h1>
+      <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
+      <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn primary" type="submit">Se connecter</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <!-- Application -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <span class="brand">Achats et frais</span>
+      <nav class="tabs" id="tabs">
+        <a href="#/tableau" data-route="tableau">Tableau</a>
+        <a href="#/depenses" data-route="depenses">Dépenses</a>
+        <a href="#/produits" data-route="produits">Prix</a>
+        <a href="#/reglages" data-route="reglages">Réglages</a>
+      </nav>
+      <a href="#/nouvelle" class="btn primary add-btn">+ Nouvelle dépense</a>
+    </header>
+    <main id="view"></main>
+    <a href="#/nouvelle" class="fab" aria-label="Nouvelle dépense">+</a>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <dialog id="photo-dialog"><img id="photo-full" alt="Justificatif"><button class="btn" id="photo-close">Fermer</button></dialog>
+
+  <script src="config.js"></script>
+  <script src="vendor/supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
